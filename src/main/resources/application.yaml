@@ -5,6 +5,22 @@ spring:
   application:
     name: apiGateway
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/microservices
+      client:
+        registration:
+          keycloak:
+            client-id: api-gateway
+            client-secret: IvS6aCjjCirj8ejUt9lE51sBoQcSd21E
+            authorization-grant-type: authorization_code
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/microservices
+
   cloud:
     gateway:
       routes:
